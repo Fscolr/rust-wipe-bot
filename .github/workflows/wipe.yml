@@ -1,0 +1,19 @@
+name: Wipe Bot
+on:
+  schedule:
+    - cron: '0 12 * * 1,5'  # Пн+Пт 15:00 МСК
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+    - run: pip install requests vk_api
+    - run: python notifier.py
+      env:
+        DISCORD_WEBHOOK: ${{ https://discord.com/api/webhooks/1400808015543668837/amPbVXi-v6ChxKn0yW0EDoz0RV6zMhttuFRWHx-uJldvtw_PuImhTm-X6cd7PIWRau14 }}
+        TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        VK_TOKEN: ${{ secrets.VK_TOKEN }}
+        VK_GROUP_ID: ${{ secrets.VK_GROUP_ID }}
